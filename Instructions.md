@@ -29,12 +29,12 @@ cat <<Абсолютный путь к файлу init.sql>> | docker exec -i <<
 
 #### 4. Далее мы создаем нового пользователя user с паролем 1234, которому разрешены все действия в базе данных, а так же подключение с внешних клиентов.
 
-CREATE USER 'user '@'localhost' IDENTIFIED BY '1234';
-GRANT ALL PRIVILEGES ON *.* TO 'user '@'localhost' WITH GRANT OPTION;
-CREATE USER 'user '@'%' IDENTIFIED BY '1234';
-GRANT ALL PRIVILEGES ON *.* TO 'user '@'%' WITH GRANT OPTION;
-FLUSH PRIVILEGES;
-exit
+CREATE USER 'user '@'localhost' IDENTIFIED BY '1234';  
+GRANT ALL PRIVILEGES ON *.* TO 'user '@'localhost' WITH GRANT OPTION;  
+CREATE USER 'user '@'%' IDENTIFIED BY '1234';  
+GRANT ALL PRIVILEGES ON *.* TO 'user '@'%' WITH GRANT OPTION;  
+FLUSH PRIVILEGES;  
+exit  
 
 #### 5. Далее подключаете БД в среде разработки БД, указывая 
 Port = 3307 
