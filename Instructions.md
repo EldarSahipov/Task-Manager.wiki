@@ -9,36 +9,36 @@ Task-Manager - это консольное приложение с уведом�
 3. Открыть проект при помощи среды разработки(мною использована IntelliJ IDEA), выбрав корневую папку проекта
 
 ## Развертка БД
-1. Чтобы развернуть БД Вам необходимо скачать Docker Desktop по ссылке https://www.docker.com/products/docker-desktop
-2. Запустите его
-3. Перейдите в среду разработки, например, IntelliJ IDEA. 
-В терминале нужно прописать команды:
+* > * 1. 1. Чтобы развернуть БД Вам необходимо скачать Docker Desktop по ссылке https://www.docker.com/products/docker-desktop
+* > * 1. 2. Запустите его
+* > * 1. 3. Перейдите в среду разработки, например, IntelliJ IDEA. 
+* > * 1. В терминале нужно прописать команды:
 
-docker-compose up -d - это команда создаст контейнер с образом Mysql.
+* > * 1. docker-compose up -d - это команда создаст контейнер с образом Mysql.
 
-docker-compose ps - Вы можете убедится, что контейнер запущен. Данная команда позволить увидеть это.
+* > * 1. docker-compose ps - Вы можете убедится, что контейнер запущен. Данная команда позволить увидеть это.
 
-docker exec -it <<id_container>> bash - подключение к контейнеру
+* > * 1. docker exec -it <<id_container>> bash - подключение к контейнеру
 
-mysql -u root -p - ввод пароля и логина, который указан в docker-compose.yml
+* > * 1. mysql -u root -p - ввод пароля и логина, который указан в docker-compose.yml
 
-CREATE DATABASE task; - создание БД в контейнере
+* > * 1. CREATE DATABASE task; - создание БД в контейнере
 
-exit
+* > * 1. exit
 
-cat <<Абсолютный путь к файлу init.sql>> | docker exec -i <<id_container>> /usr/bin/mysql -u root --password='' task - инициализация бд с помощью дампа и подключение к контейнеру
+* > * 1. cat <<Абсолютный путь к файлу init.sql>> | docker exec -i <<id_container>> /usr/bin/mysql -u root --password='' task - инициализация бд с помощью дампа и подключение к контейнеру
 
-4. Далее мы создаем нового пользователя user с паролем 1234, которому разрешены все действия в базе данных, а так же подключение с внешних клиентов.
+* > * 1. 4. Далее мы создаем нового пользователя user с паролем 1234, которому разрешены все действия в базе данных, а так же подключение с внешних клиентов.
 
-CREATE USER 'user '@'localhost' IDENTIFIED BY '1234';
-GRANT ALL PRIVILEGES ON *.* TO 'user '@'localhost' WITH GRANT OPTION;
-CREATE USER 'user '@'%' IDENTIFIED BY '1234';
-GRANT ALL PRIVILEGES ON *.* TO 'user '@'%' WITH GRANT OPTION;
-FLUSH PRIVILEGES;
-exit
+* > * 1. CREATE USER 'user '@'localhost' IDENTIFIED BY '1234';
+* > * 1. GRANT ALL PRIVILEGES ON *.* TO 'user '@'localhost' WITH GRANT OPTION;
+* > * 1. CREATE USER 'user '@'%' IDENTIFIED BY '1234';
+* > * 1. GRANT ALL PRIVILEGES ON *.* TO 'user '@'%' WITH GRANT OPTION;
+* > * 1. FLUSH PRIVILEGES;
+* > * 1. exit
 
-5. Далее подключаете БД в среде разработки БД, указывая 
-Port = 3307 
-User = user
-Password = 1234
-Database = task
+* > * 1. 5. Далее подключаете БД в среде разработки БД, указывая 
+* > * 1. Port = 3307 
+* > * 1. User = user
+* > * 1. Password = 1234
+* > * 1. Database = task
